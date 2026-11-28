@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SM STUDIOZ – Wedding Photography Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1c1221;--panel:#2a1b31;--line:#43304a;--text:#f4eaef;--mute:#b9a5b3;
+  --accent:#e0b48f;--accent-ink:#2b1a12;--danger:#e0536b;--wa:#25d366;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){--bg:#f7f0f3;--panel:#ffffff;--line:#e3d3db;--text:#2a1b31;--mute:#6f5a69;--accent:#8a4a2b;--accent-ink:#fff}
+}
+:root[data-theme="dark"]{--bg:#1c1221}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Jost',system-ui,sans-serif;font-size:16px;line-height:1.5}
+header{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:220px;margin:0;padding:24px 16px;background:radial-gradient(160px 160px at 12% 30%,rgba(224,180,143,.28),transparent 70%),radial-gradient(220px 220px at 85% 70%,rgba(201,143,143,.25),transparent 70%),linear-gradient(120deg,#4a1b36,#2a1433 60%,#1c1221);border-bottom:2px solid #e0b48f;color:#fff;text-align:center}
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(20,10,25,.35),rgba(20,10,25,.6))}
+header h1{font-size:clamp(34px,6vw,58px)}
+header h1{color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.hbg{position:absolute;inset:0;z-index:-2}
+.hbg .s{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.05);transition:opacity 1.5s ease,transform 12s linear}
+.hbg .s.on{opacity:1;transform:scale(1.18)}
+@media(prefers-reduced-motion:reduce){.hbg .s,.hbg .s.on{transform:none;transition:opacity 1.5s}}
+h1::before{display:none!important}
+h1::before{content:"Wedding photography studio";display:block;font-family:'Jost',system-ui,sans-serif;font-style:normal;font-weight:500;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#e0b48f;margin-bottom:14px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(44px,10vw,92px);line-height:1;margin:0;letter-spacing:.01em}
+.sub{display:none}
+.barwrap{max-width:1800px;margin:0 auto;padding:16px 24px 6px;display:flex;justify-content:flex-end}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:0}
+.bar button,.bar .btn{padding:8px 14px;font-size:14px;white-space:nowrap;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease,border-color .2s ease,filter .2s ease}
+.bar button:hover,.bar .btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.bar button:active,.bar .btn:active{transform:translateY(0) scale(.96);box-shadow:none}
+.bar .wa:hover,.bar .primary:hover{filter:brightness(1.12)}
+.bar .danger:hover{background:var(--danger);border-color:var(--danger);color:#fff}
+@media(max-width:600px){header{min-height:160px}.barwrap{justify-content:center}.bar{justify-content:center}}
+button,.btn{font:inherit;font-weight:500;border-radius:999px;padding:11px 20px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible,.btn:focus-visible,.tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.wa{background:var(--wa);color:#06381b;border-color:var(--wa)}
+.danger.on{background:var(--danger);border-color:var(--danger);color:#fff}
+.count{color:var(--mute);text-align:center;margin:6px 0 22px;font-size:15px}
+main{max-width:1800px;margin:0 auto;padding:0 24px 130px}
+.grid{columns:3 260px;column-gap:14px}
+.tile{position:relative;break-inside:avoid;margin:0 0 14px;border-radius:6px;overflow:hidden;background:var(--panel);cursor:zoom-in;display:block;width:100%;padding:0;border:0}
+.tile img{width:100%;display:block}
+.new{position:absolute;top:10px;left:10px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.tile:hover .new,.tile:focus-visible .new{opacity:1;transform:none}
+@media(hover:none){.new{opacity:1;transform:none}}
+.del{position:absolute;top:8px;right:8px;width:26px;height:26px;padding:0;border-radius:50%;background:rgba(0,0,0,.45);color:transparent;border:2px solid #fff;font-size:14px;line-height:1;display:none;align-items:center;justify-content:center}
+.deleting .del{display:inline-flex}
+.deleting .tile{cursor:pointer}
+.deleting .tile img{opacity:.85}
+.deleting .tile.sel img{opacity:.5}
+.tile.sel .del{background:var(--danger);border-color:var(--danger);color:#fff}
+#selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:none;gap:8px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.35);flex-wrap:nowrap}
+body.del-mode #selbar{display:flex}
+body.del-mode .fab{display:none}
+#selbar button{padding:9px 14px;font-size:14px;white-space:nowrap}
+.empty{text-align:center;color:var(--mute);padding:60px 10px;border:1px dashed var(--line);border-radius:10px}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 6px 24px rgba(0,0,0,.35);padding:14px 22px}
+#lb{position:fixed;inset:0;background:rgba(10,5,12,.94);display:flex;align-items:center;justify-content:center;z-index:20;padding:84px 96px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+#lb.open{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+#lb.open img{transform:scale(1)}
+#lb img{max-width:100%;max-height:100%;border-radius:4px;touch-action:pan-y;user-select:none;-webkit-user-select:none;transform:scale(.94);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+#lb .nav{top:calc(50% - 24px)}
+#lb .prev{left:12px;right:auto}
+#lb .next{right:12px}
+@media(max-width:640px){#lb{padding:76px 10px 96px}#lb .nav{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}#lb .prev{left:calc(50% - 110px)}#lb .next{right:calc(50% - 110px)}#lbCount{bottom:calc(28px + env(safe-area-inset-bottom,0px))}}
+#lbCount{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:#fff;font-size:15px;background:rgba(0,0,0,.5);padding:4px 14px;border-radius:999px}
+#lb .circ{position:absolute;width:48px;height:48px;padding:0;border-radius:50%;background:transparent;border:1.5px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+#lb .circ svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+#lb .circ:hover{background:#fff;color:#1c1221;transform:scale(1.1);box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+#lb .circ:active{transform:scale(.94)}
+#lb .prev:hover svg{transform:translateX(-3px)}
+#lb .next:hover svg{transform:translateX(3px)}
+#lb #lbClose:hover svg{transform:rotate(90deg)}
+#lb #lbClose{top:calc(14px + env(safe-area-inset-top,0px));right:14px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;display:none;z-index:30;font-size:15px}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:4;background:transparent;color:var(--text);text-shadow:0 0 8px var(--bg),0 0 14px var(--bg);pointer-events:none;text-align:center;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));font-size:15px}
+body.del-mode footer{display:none}
+.ft-links{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:center}
+footer a{color:var(--text);pointer-events:auto;font-weight:500;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+footer a:hover{border-color:var(--text)}
+/* ---- Responsive ---- */
+html,body{overflow-x:hidden}
+.grid{columns:auto 260px;column-gap:14px}
+@media(max-width:700px){.grid{columns:2 140px;column-gap:8px}.tile{margin-bottom:8px;border-radius:4px}main{padding-left:8px;padding-right:8px}}
+#selbar{max-width:calc(100vw - 16px)}
+#toast{max-width:calc(100vw - 32px);text-align:center}
+@media(max-width:600px){
+  .barwrap{padding:12px 10px 4px}
+  .bar{width:100%}
+  .bar button,.bar .btn{flex:1 1 auto;justify-content:center}
+  header h1{font-size:clamp(30px,9vw,44px)}
+}
+@media(max-width:480px){
+  #selbar{gap:6px;padding:6px}
+  #selbar button{padding:8px 10px;font-size:13px}
+  footer{font-size:13.5px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+  .ft-links{gap:2px 16px}
+  .fab{padding:10px 16px;font-size:14px;right:max(12px,env(safe-area-inset-right,0px))}
+}
+@media(max-height:500px){#lb{padding:16px 84px}header{min-height:120px}}
+@media(max-height:500px) and (max-width:640px){#lb{padding:12px 68px}#lb .nav{top:calc(50% - 24px);bottom:auto}#lb .prev{left:10px;right:auto}#lb .next{right:10px;left:auto}#lbCount{bottom:8px}}
+.bar button:focus-visible,.bar .btn:focus-visible{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.bar .danger:focus-visible{background:var(--danger);border-color:var(--danger);color:#fff}
+/* ---- Auto-fit rows: no blank space ---- */
+.grid{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;--h:260px}
+.grid::after{content:"";flex-grow:1e6}
+.tile{margin:0;width:auto;flex:100 1 var(--h);--ar:1;break-inside:auto}
+.tile::before{content:"";display:block;padding-bottom:calc(100% / var(--ar))}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.empty{flex:1 1 100%}
+@media(max-width:700px){.grid{gap:8px;--h:230px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbg" id="hbg"></div>
+  <h1 id="studio">SM STUDIOZ</h1>
+  <p class="sub">Wedding photography. Every moment, kept.</p>
+</header>
+<div class="barwrap">
+  <div class="bar">
+    <a class="btn wa" id="waTop" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <button class="primary" id="addBtn" type="button">Add photo</button>
+    <button class="danger" id="delBtn" type="button" aria-pressed="false">Delete photo</button>
+  </div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+</div>
+
+<main>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="ft-links">
+    <a id="phoneLine" href="#" target="_blank" rel="noopener"></a>
+    <a href="https://instagram.com/sm_studioz_" target="_blank" rel="noopener">Instagram @sm_studioz_</a>
+  </div>
+</footer>
+
+<a class="btn wa fab" id="waFab" href="#" target="_blank" rel="noopener">WhatsApp</a>
+
+<div id="selbar"><button type="button" id="selAll">Select all</button><button type="button" id="selDel" class="danger on">Delete selected (0)</button><button type="button" id="selCancel">Cancel</button></div>
+
+<div id="lb" role="dialog" aria-label="Photo preview"><button type="button" class="circ" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="circ nav prev" id="lbPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="circ nav next" id="lbNext" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><img alt=""><span id="lbCount"></span></div>
+<div id="toast" role="status"></div>
+
+<script>
+// ---- Edit these two lines to change studio name or WhatsApp number ----
+const STUDIO_NAME = "SM STUDIOZ";
+const WHATSAPP = "917874824660"; // country code 91 + number, digits only
+// -----------------------------------------------------------------------
+
+const $ = id => document.getElementById(id);
+document.title = STUDIO_NAME + " – Wedding Photography Gallery";
+$("studio").textContent = STUDIO_NAME;
+const waLink = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hi " + STUDIO_NAME + ", I would like to book a shoot.");
+$("waTop").href = waLink; $("waFab").href = waLink;
+$("phoneLine").href = waLink;
+$("phoneLine").textContent = "WhatsApp +" + WHATSAPP.replace(/^(\d{2})(\d{5})(\d{5})$/, "$1 $2 $3");
+
+// ---- IndexedDB storage (private to this browser) ----
+let db = null;
+function openDB(){
+  return new Promise((res, rej) => {
+    try{
+      const r = indexedDB.open("smstudioz-gallery", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("photos", {keyPath:"id", autoIncrement:true});
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    }catch(e){ rej(e); }
+  });
+}
+const tx = (mode, fn) => new Promise((res, rej) => {
+  const t = db.transaction("photos", mode), s = t.objectStore("photos");
+  const out = fn(s);
+  t.oncomplete = () => res(out && out.result);
+  t.onerror = () => rej(t.error);
+});
+const getAll = () => tx("readonly", s => s.getAll());
+const addPhoto = data => tx("readwrite", s => s.add({data, t: Date.now()}));
+const delPhoto = id => tx("readwrite", s => s.delete(id));
+
+let memory = []; // fallback if storage is blocked
+let deleting = false;
+const selected = new Set(); let allKeys = []; let shown = [], cur = 0;
+let hbgT = null, hbgKey = "";
+function setHeaderBg(list){
+  const key = list.length + ":" + (list[0] || "").length;
+  if(key === hbgKey) return;
+  hbgKey = key; clearInterval(hbgT);
+  const box = $("hbg"); box.innerHTML = "";
+  list.forEach(d => { const s = document.createElement("div"); s.className = "s"; s.style.backgroundImage = 'url("' + d + '")'; box.append(s); });
+  const sl = box.children; if(!sl.length) return;
+  let i = 0; setTimeout(() => sl[0].classList.add("on"), 50);
+  if(sl.length > 1) hbgT = setInterval(() => { sl[i].classList.remove("on"); i = (i + 1) % sl.length; sl[i].classList.add("on"); }, 5000);
+}
+function updateBar(){ const b = $("selDel"); b.dataset.arm = ""; b.textContent = "Delete selected (" + selected.size + ")"; b.disabled = !selected.size; b.style.opacity = selected.size ? 1 : .5; }
+
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 2200); }
+
+function sample(i){
+  const pal = [["#e0b48f","#6b3a4a"],["#f1d6c4","#3a2744"],["#c98f8f","#2a1b31"],["#d9c3a5","#5a3a52"],["#b78ca8","#241532"],["#e8c9a0","#7a4a52"]][i];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="${i%2?1000:700}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><text x="50%" y="50%" fill="#fff" fill-opacity=".85" font-family="Georgia,serif" font-style="italic" font-size="44" text-anchor="middle">Sample photo</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+async function seedIfFirstVisit(){
+  let seeded = false;
+  try{ seeded = localStorage.getItem("smz-seeded") === "1"; }catch(e){}
+  if(seeded) return;
+  for(let i = 0; i < 6; i++) await addPhoto(sample(i));
+  try{ localStorage.setItem("smz-seeded", "1"); }catch(e){}
+}
+
+async function render(){
+  let photos = memory;
+  if(db){ try{ photos = await getAll(); }catch(e){} }
+  const grid = $("grid");
+  grid.innerHTML = "";
+  grid.classList.toggle("deleting", deleting);
+  setHeaderBg(photos.slice().reverse().map(p => p.data).filter(d => !String(d).startsWith("data:image/svg")).slice(0, 8));
+  allKeys = photos.map(p => p.id !== undefined ? p.id : p.data);
+  [...selected].forEach(k => { if(!allKeys.includes(k)) selected.delete(k); });
+  updateBar();
+  $("count").textContent = photos.length ? photos.length + (photos.length === 1 ? " photo" : " photos") + (deleting ? ". Tap photos to select them." : "") : "";
+  if(!photos.length){
+    grid.style.columns = "1";
+    grid.innerHTML = '<div class="empty">No photos yet. Tap Add photo to upload your first one.</div>';
+    return;
+  }
+  grid.style.columns = "";
+  shown = photos.slice().reverse().map(p => p.data);
+  photos.slice().reverse().forEach((p, idx) => {
+    const d = document.createElement("div");
+    d.className = "tile"; d.tabIndex = 0;
+    const pre = new Image(); pre.onload = () => { const ar = (pre.naturalWidth / pre.naturalHeight) || 1; d.style.setProperty("--ar", ar); d.style.flex = (ar * 100) + " 1 calc(" + ar + " * var(--h))"; }; pre.src = p.data;
+    const img = document.createElement("img"); img.src = p.data; img.alt = "Photo by " + STUDIO_NAME;
+    const b = document.createElement("button"); b.type = "button"; b.className = "del"; b.textContent = "✓"; b.setAttribute("aria-label", "Select photo");
+    const key = p.id !== undefined ? p.id : p.data;
+    if(selected.has(key)) d.classList.add("sel");
+    b.onclick = e => { e.stopPropagation(); toggle(); };
+    d.append(img, b);
+    if(p.t && Date.now() - p.t < 7 * 864e5 && !String(p.data).startsWith("data:image/svg")){ const nb = document.createElement("span"); nb.className = "new"; nb.textContent = "New added"; d.append(nb); }
+    const toggle = () => { if(selected.has(key)) selected.delete(key); else selected.add(key); d.classList.toggle("sel", selected.has(key)); updateBar(); };
+    const open = () => { if(deleting){ toggle(); return; } showAt(idx); };
+    d.onclick = open; d.onkeydown = e => { if(e.key === "Enter") open(); };
+    grid.append(d);
+  });
+}
+
+function shrink(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const max = 1600, sc = Math.min(1, max / Math.max(im.width, im.height));
+      const c = document.createElement("canvas"); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", .82));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("bad image")); };
+    im.src = url;
+  });
+}
+
+$("addBtn").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  const files = [...e.target.files]; e.target.value = "";
+  let n = 0;
+  for(const f of files){
+    try{
+      const data = await shrink(f);
+      if(db) await addPhoto(data); else memory.push({data, t: Date.now()});
+      n++;
+    }catch(err){ toast("Could not add " + f.name + ". Choose a JPG or PNG image."); }
+  }
+  if(n){ toast(n + (n === 1 ? " photo added" : " photos added")); render(); }
+};
+$("delBtn").onclick = () => {
+  deleting = !deleting; selected.clear(); document.body.classList.toggle("del-mode", deleting);
+  $("delBtn").classList.toggle("on", deleting);
+  $("delBtn").setAttribute("aria-pressed", deleting);
+  $("delBtn").textContent = deleting ? "Done deleting" : "Delete photo";
+  render();
+};
+$("selAll").onclick = () => { if(selected.size === allKeys.length) selected.clear(); else allKeys.forEach(k => selected.add(k)); render(); };
+$("selCancel").onclick = () => $("delBtn").click();
+let armT;
+$("selDel").onclick = async () => {
+  if(!selected.size) return;
+  const n = selected.size, b = $("selDel");
+  if(b.dataset.arm !== "1"){ b.dataset.arm = "1"; b.textContent = "Tap again to delete " + n; armT = setTimeout(updateBar, 3000); return; }
+  clearTimeout(armT);
+  try{
+    if(db){ await tx("readwrite", s => { selected.forEach(k => s.delete(k)); }); }
+    else memory = memory.filter(m => !selected.has(m.data));
+  }catch(err){ toast("Could not delete photos."); return; }
+  selected.clear(); toast(n + (n === 1 ? " photo deleted" : " photos deleted")); render();
+};
+function showAt(i){
+  if(!shown.length) return;
+  cur = (i + shown.length) % shown.length;
+  const im = $("lb").querySelector("img");
+  if($("lb").classList.contains("open")){ im.style.opacity = 0; setTimeout(() => { im.src = shown[cur]; im.style.opacity = 1; }, 160); }
+  else { im.src = shown[cur]; im.style.opacity = 1; }
+  $("lbCount").textContent = (cur + 1) + " / " + shown.length;
+  $("lbPrev").style.display = $("lbNext").style.display = shown.length > 1 ? "" : "none";
+  $("lb").classList.add("open");
+}
+$("lbPrev").onclick = e => { e.stopPropagation(); showAt(cur - 1); };
+$("lbNext").onclick = e => { e.stopPropagation(); showAt(cur + 1); };
+let tx0 = null;
+$("lb").addEventListener("touchstart", e => { tx0 = e.touches[0].clientX; }, {passive:true});
+$("lb").addEventListener("touchend", e => {
+  if(tx0 === null) return;
+  const dx = e.changedTouches[0].clientX - tx0; tx0 = null;
+  if(Math.abs(dx) > 50) showAt(dx < 0 ? cur + 1 : cur - 1);
+}, {passive:true});
+$("lbClose").onclick = () => $("lb").classList.remove("open");
+$("lb").onclick = e => { if(e.target === $("lb")) $("lb").classList.remove("open"); };
+document.addEventListener("keydown", e => {
+  if(!$("lb").classList.contains("open")) return;
+  if(e.key === "Escape") $("lb").classList.remove("open");
+  else if(e.key === "ArrowRight") showAt(cur + 1);
+  else if(e.key === "ArrowLeft") showAt(cur - 1);
+});
+
+(async () => {
+  try{ db = await openDB(); await seedIfFirstVisit(); }catch(e){ db = null; }
+  render();
+})();
+</script>
+</body>
+</html>
